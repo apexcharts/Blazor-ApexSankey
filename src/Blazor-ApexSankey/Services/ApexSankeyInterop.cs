@@ -11,6 +11,10 @@ public class ApexSankeyInterop : IAsyncDisposable
     private IJSObjectReference? _module;
     private bool _disposed;
 
+    /// <summary>
+    /// creates the interop service; the JS module is imported lazily on the first call
+    /// </summary>
+    /// <param name="jsRuntime">the JS runtime used to import and call blazor-apexsankey.js</param>
     public ApexSankeyInterop(IJSRuntime jsRuntime)
     {
         _jsRuntime = jsRuntime;
@@ -105,6 +109,9 @@ public class ApexSankeyInterop : IAsyncDisposable
         await module.InvokeVoidAsync("exportToSvg", elementId);
     }
 
+    /// <summary>
+    /// releases the imported JS module reference, if one was loaded; safe to call more than once
+    /// </summary>
     public async ValueTask DisposeAsync()
     {
         if (!_disposed)
